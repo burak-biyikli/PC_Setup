@@ -1,7 +1,7 @@
 # PC_Setup
 
 Scripts and configs to rebuild my personal Linux desktop from scratch.
-Targets Debian/Ubuntu-based distros (apt-get).
+Supports **Debian/Ubuntu** (apt) and **Fedora/RHEL** (dnf) based distros.
 
 ## Quick Start (Fresh Install)
 
@@ -27,13 +27,23 @@ cd ~/Desktop/PC_Setup
 
 | Script / File | Purpose |
 |---|---|
-| `install-software.sh` | Installs Discord, Steam, Sublime Text, VS Code, rclone, Python3/venv, gcc/build-essential, git |
+| `install-software.sh` | Installs Discord, Steam, Sublime Text, rclone, Python3/venv, gcc/build tools, git |
 | `install-keyd.sh` | Builds [keyd](https://github.com/rvaiya/keyd) from source and deploys the config |
 | `install-keyd.sh --config` | Updates keyd config only (no rebuild) |
 | `install-appimage.sh` | Installs any `.AppImage` with a desktop entry |
 | `sync-b2.sh` | Syncs Backblaze B2 bucket → `~/Desktop/Burak Files` |
 | `sync-b2.sh --bisync` | Two-way sync (use with caution) |
 | `configs/keyd/default.conf` | Razer Naga V2 key remapping config |
+
+## Distro Notes
+
+| Feature | Debian/Ubuntu | Fedora/RHEL |
+|---|---|---|
+| Package manager | `apt-get` | `dnf` |
+| Build tools | `build-essential` | `"Development Tools"` group + `gcc-c++` |
+| Discord | `.deb` download | **Flatpak** via Flathub (avoids forced-update loop) |
+| Steam | `steam-installer` / `.deb` | RPM Fusion + `dnf install steam` |
+| Sublime Text | sublimehq apt repo | sublimehq RPM repo |
 
 ## Backblaze B2 Setup
 

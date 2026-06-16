@@ -4,6 +4,8 @@
 # Usage:
 #   ./install-keyd.sh           # Install keyd + deploy config
 #   ./install-keyd.sh --config  # Only update the config (keyd already installed)
+#
+# Supports: Debian/Ubuntu (apt) and Fedora/RHEL (dnf)
 
 set -euo pipefail
 
@@ -19,8 +21,23 @@ fi
 # ─── Install keyd from source ──────────────────────────────────────────────────
 if [ "$CONFIG_ONLY" = false ]; then
     echo "=== Installing keyd build dependencies ==="
-    sudo apt-get update
-    sudo apt-get install -y git build-essential
+    if [ -f /etc/os-release ]; then
+        # shellcheck source=/dev/null
+        . /etc/os-release
+    fi
+    case "${ID:-}:${ID_LIKE:-}" in
+        fedora:*|*:*fedora*|rhel:*|centos:*|rocky:*|alma:*)
+            sudo dnf install -y git gcc make
+            ;;
+        debian:*|ubuntu:*|*:*debian*|*:*ubuntu*)
+            sudo apt-get update
+            sudo apt-get install -y git build-essential
+            ;;
+        *)
+            echo "ERROR: Unsupported distro (${ID:-unknown}). Install git, gcc, and make manually."
+            exit 1
+            ;;
+    esac
 
     TMPDIR=$(mktemp -d)
     echo "=== Cloning keyd into $TMPDIR ==="

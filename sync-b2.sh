@@ -51,7 +51,11 @@ done
 # ─── Preflight checks ──────────────────────────────────────────────────────────
 if ! command -v rclone &>/dev/null; then
     echo "ERROR: rclone is not installed."
-    echo "  Install it with:  sudo apt install rclone"
+    if command -v dnf &>/dev/null; then
+        echo "  Install it with:  sudo dnf install rclone"
+    else
+        echo "  Install it with:  sudo apt install rclone"
+    fi
     echo "  Or run:           ./install-software.sh"
     exit 1
 fi
